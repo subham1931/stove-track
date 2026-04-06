@@ -370,7 +370,8 @@ export function BeneficiaryStartSurveyModal({ visible, onClose, beneficiaryRow }
 
           <Text className="mb-1 text-sm font-semibold text-slate-800">Aadhaar number</Text>
           <TextInput
-            className="mb-5 min-h-[52px] rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-900"
+            editable={false}
+            className="mb-5 min-h-[52px] rounded-xl border border-slate-200 bg-slate-100 px-4 text-base text-slate-700"
             keyboardType="number-pad"
             maxLength={14}
             placeholder="12-digit Aadhaar"
@@ -381,7 +382,8 @@ export function BeneficiaryStartSurveyModal({ visible, onClose, beneficiaryRow }
 
           <Text className="mb-1 text-sm font-semibold text-slate-800">Cookstove number</Text>
           <TextInput
-            className="mb-5 min-h-[52px] rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-900"
+            editable={false}
+            className="mb-5 min-h-[52px] rounded-xl border border-slate-200 bg-slate-100 px-4 text-base text-slate-700"
             placeholder="e.g. V1-01442"
             placeholderTextColor="#94a3b8"
             value={cookstoveNo}
@@ -473,11 +475,8 @@ export function BeneficiaryStartSurveyModal({ visible, onClose, beneficiaryRow }
             <View className="mb-6" />
           )}
 
-          <Text className="mb-2 text-sm font-semibold text-slate-800">
-            Cookstove photos <Text className="text-danger">*</Text>
-          </Text>
           <Text className="mb-2 text-xs text-slate-500">
-            Minimum 3 photos required ({cookstoveUris.length}/3). Tap the button to add more (up to {MAX_COOKSTOVE_PHOTOS}).
+            Minimum 3 photos required ({cookstoveUris.length}/3).
           </Text>
           <PrimaryButton
             label="Take cookstove photo"

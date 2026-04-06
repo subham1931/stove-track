@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { APP_NAV_TITLE } from '@/constants/appNav';
 import { getOrCreateFieldEncryptionKey } from '@/lib/fieldEncryptionKey';
 import { getSurveyById } from '@/lib/surveyRepository';
 import type { LocalSurveyRow } from '@/lib/types';
@@ -130,7 +131,7 @@ export default function SurveyDetailScreen() {
     <View className="flex-1 bg-white">
       <Stack.Screen
         options={{
-          title: 'Survey Details',
+          headerTitle: APP_NAV_TITLE,
           headerShown: true,
           headerBackTitle: 'Surveys',
           headerTintColor: '#0d9488',

@@ -3,6 +3,7 @@ import { Redirect, Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
+import { APP_NAV_TITLE } from '@/constants/appNav';
 import { useAuthStore } from '@/store/authStore';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -49,51 +50,52 @@ export default function TabLayout() {
           shadowOpacity: 0.12,
           shadowRadius: 15,
         },
+        headerTitle: APP_NAV_TITLE,
         headerStyle: {
-          backgroundColor: '#fff',
+          backgroundColor: isDark ? '#1e293b' : '#fff',
           elevation: 0,
           shadowOpacity: 0,
           borderBottomWidth: 1,
-          borderBottomColor: '#f1f5f9',
+          borderBottomColor: isDark ? '#334155' : '#f1f5f9',
         },
         headerTitleStyle: {
           fontSize: 18,
           fontWeight: '800',
-          color: '#0f172a',
+          color: isDark ? '#f8fafc' : '#0f172a',
         },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Dashboard',
+          tabBarLabel: 'Dashboard',
           tabBarIcon: ({ color, focused }) => <TabIcon name={focused ? "grid" : "grid-outline"} color={color} />,
         }}
       />
       <Tabs.Screen
         name="surveys"
         options={{
-          title: 'Surveys',
+          tabBarLabel: 'Surveys',
           tabBarIcon: ({ color, focused }) => <TabIcon name={focused ? "list" : "list-outline"} color={color} />,
         }}
       />
       <Tabs.Screen
         name="new-survey"
         options={{
-          title: 'New survey',
+          tabBarLabel: 'New survey',
           href: null,
         }}
       />
       <Tabs.Screen
         name="sync"
         options={{
-          title: 'Sync',
+          tabBarLabel: 'Sync',
           tabBarIcon: ({ color, focused }) => <TabIcon name={focused ? "sync" : "sync-outline"} color={color} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          tabBarLabel: 'Profile',
           tabBarIcon: ({ color, focused }) => (
             <TabIcon name={focused ? 'person' : 'person-outline'} color={color} />
           ),

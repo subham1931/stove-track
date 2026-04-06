@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import 'react-native-reanimated';
 
+import { APP_NAV_TITLE } from '@/constants/appNav';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { usePendingSurveyCounts } from '@/hooks/usePendingSurveyCounts';
 import { initLocalDatabase } from '@/lib/db';
@@ -90,7 +91,7 @@ export default function RootLayout() {
           <Stack.Screen
             name="beneficiary/detail"
             options={{
-              title: 'Beneficiary details',
+              headerTitle: APP_NAV_TITLE,
               headerBackTitle: 'Back',
               headerTintColor: '#0d9488',
             }}

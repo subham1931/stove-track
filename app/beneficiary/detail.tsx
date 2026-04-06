@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { APP_NAV_TITLE } from '@/constants/appNav';
 import { BeneficiaryStartSurveyModal } from '@/components/BeneficiaryStartSurveyModal';
 import { type CellValue, orderedRowEntries, rowSubtitle, rowTitle } from '@/lib/sampleDataset';
 import { useBeneficiaryDetailStore } from '@/store/beneficiaryDetailStore';
@@ -163,7 +164,7 @@ export default function BeneficiaryDetailScreen() {
       <>
         <Stack.Screen
           options={{
-            title: 'Beneficiary details',
+            headerTitle: APP_NAV_TITLE,
             headerBackTitle: 'Back',
             headerShadowVisible: false,
           }}
@@ -215,7 +216,7 @@ export default function BeneficiaryDetailScreen() {
     <View className="flex-1 bg-white">
       <Stack.Screen
         options={{
-          headerTitle: 'Details',
+          headerTitle: APP_NAV_TITLE,
           headerBackTitle: 'Back',
           headerShadowVisible: false,
           headerStyle: { backgroundColor: '#f8fafc' },

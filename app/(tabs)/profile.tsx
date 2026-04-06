@@ -12,8 +12,6 @@ export default function ProfileScreen() {
 
   const email = session?.user.email?.trim() ?? '';
   const displayName = session?.user.displayName?.trim() || email || 'Field agent';
-  const userId = session?.user.id ?? '';
-  const signedInViaApi = session?.authSource === 'api';
   const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 
   const signOut = async () => {
@@ -43,7 +41,7 @@ export default function ProfileScreen() {
         <Text className="mb-3 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Account Details</Text>
         <View className="mb-8 rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm shadow-slate-100">
           
-          <View className="mb-6 flex-row items-center">
+          <View className="flex-row items-center">
             <View className="mr-4 h-10 w-10 items-center justify-center rounded-2xl bg-slate-50">
                <Ionicons name="mail-outline" size={20} color="#64748b" />
             </View>
@@ -51,32 +49,6 @@ export default function ProfileScreen() {
               <Text className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Email Address</Text>
               <Text className="mt-0.5 text-base font-semibold text-slate-800" selectable>
                 {email || 'Not specified'}
-              </Text>
-            </View>
-          </View>
-
-          <View className="mb-6 flex-row items-center">
-            <View className="mr-4 h-10 w-10 items-center justify-center rounded-2xl bg-slate-50">
-               <Ionicons name="finger-print-outline" size={20} color="#64748b" />
-            </View>
-            <View className="flex-1">
-              <Text className="text-[10px] font-bold uppercase tracking-widest text-slate-400">User Sequence ID</Text>
-              <Text className="mt-0.5 font-mono text-xs font-medium text-slate-500" selectable>
-                {userId || '—'}
-              </Text>
-            </View>
-          </View>
-
-          <View className="flex-row items-start">
-            <View className="mr-4 h-10 w-10 items-center justify-center rounded-2xl bg-slate-50">
-               <Ionicons name="shield-checkmark-outline" size={20} color="#64748b" />
-            </View>
-            <View className="flex-1">
-              <Text className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Privacy Mode</Text>
-              <Text className="mt-1 text-xs leading-5 font-medium text-slate-500">
-                {signedInViaApi
-                  ? 'You signed in with your survey server account. Sign-out clears the session on this device only.'
-                  : 'Your password and sensitive data are processed locally on this device. Sign-out will securely clear the session cache.'}
               </Text>
             </View>
           </View>
