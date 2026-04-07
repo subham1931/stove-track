@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Modal, Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Modal, Pressable, Text, TextInput, View, TouchableOpacity } from 'react-native';
 
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { pushBeneficiaryDetail } from '@/lib/pushBeneficiaryDetail';
@@ -240,18 +240,26 @@ export function ReferenceBeneficiaryPanel() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterModalOpen, setFilterModalOpen] = useState(false);
-  const [membershipFilter, setMembershipFilter] = useState<MembershipFilter>(EMPTY_MEMBERSHIP_FILTER);
+  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
 
   const baseSampleRows = useMemo(() => sampleRowsForProgram(programKind), [programKind]);
+
+  const uniqueDistricts = useMemo(() => {
+    const districts = new Set<string>();
+    baseSampleRows.forEach((row) => {
+      if (row.Dist) districts.add(String(row.Dist).trim());
+    });
+    return Array.from(districts).sort();
+  }, [baseSampleRows]);
 
   const filteredSampleRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return baseSampleRows.filter((row) => {
-      if (!rowMatchesMembership(row, membershipFilter)) return false;
+      if (selectedDistrict && row.Dist !== selectedDistrict) return false;
       if (!q) return true;
       return rowSearchHaystack(row).includes(q);
     });
-  }, [baseSampleRows, searchQuery, membershipFilter]);
+  }, [baseSampleRows, searchQuery, selectedDistrict]);
 
   const { referenceListItems, referenceActiveCount, referenceSurveyedCount } = useMemo(() => {
     const { items, activeCount, surveyedCount } = buildReferenceListItems(
@@ -266,7 +274,7 @@ export function ReferenceBeneficiaryPanel() {
     };
   }, [filteredSampleRows, serverPairCompleteKeys, serverAadharCompleteKeys]);
 
-  const filterCount = filterActiveCount(membershipFilter);
+  const filterCount = selectedDistrict ? 1 : 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -522,45 +530,49 @@ export function ReferenceBeneficiaryPanel() {
         <Pressable
           className="flex-1 justify-end bg-black/40"
           onPress={() => setFilterModalOpen(false)}>
-          <Pressable onPress={(e) => e.stopPropagation()} className="rounded-t-[40px] bg-white px-6 pb-12 pt-4">
+          <Pressable onPress={(e) => e.stopPropagation()} className="rounded-t-[40px] bg-white px-6 pb-12 pt-4 h-[70%]">
             <View className="mb-6 items-center">
               <View className="h-1 w-12 rounded-full bg-slate-200" />
             </View>
-            <Text className="mb-1 text-center text-lg font-bold text-slate-900">Quick Filters</Text>
+            <Text className="mb-1 text-center text-lg font-bold text-slate-900">Filter by District</Text>
             <Text className="mb-8 text-center text-xs font-medium text-slate-400">
-              Only show records that exist in multiple datasets.
+              Select a district to narrow down your field survey records.
             </Text>
             
-            <FilterToggleRow
-              label="Check in PKPT"
-              value={membershipFilter.requirePkpt}
-              onToggle={() =>
-                setMembershipFilter((f) => ({ ...f, requirePkpt: !f.requirePkpt }))
-              }
-            />
-            <FilterToggleRow
-              label="Check in Y1"
-              value={membershipFilter.requireY1}
-              onToggle={() => setMembershipFilter((f) => ({ ...f, requireY1: !f.requireY1 }))}
-            />
-            <FilterToggleRow
-              label="Check in Y2"
-              value={membershipFilter.requireY2}
-              onToggle={() =>
-                setMembershipFilter((f) => ({ ...f, requireY2: !f.requireY2 }))
-              }
+            <FlatList
+              data={uniqueDistricts}
+              keyExtractor={(item) => item}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  onPress={() => setSelectedDistrict(selectedDistrict === item ? null : item)}
+                  activeOpacity={0.7}
+                  className={`mb-3 flex-row items-center justify-between rounded-2xl border px-5 py-4 ${
+                    selectedDistrict === item ? 'border-brand bg-teal-50/50' : 'border-slate-100 bg-slate-50'
+                  }`}>
+                  <Text className={`text-base font-medium ${selectedDistrict === item ? 'text-brand' : 'text-slate-700'}`}>
+                    {item}
+                  </Text>
+                  {selectedDistrict === item && (
+                    <Ionicons name="checkmark-circle" size={22} color="#0d9488" />
+                  )}
+                </TouchableOpacity>
+              )}
             />
             
             <View className="mt-6 flex-row gap-3">
               <Pressable
-                onPress={() => setMembershipFilter(EMPTY_MEMBERSHIP_FILTER)}
+                onPress={() => {
+                  setSelectedDistrict(null);
+                  setFilterModalOpen(false);
+                }}
                 className="flex-1 rounded-2xl border border-slate-100 bg-slate-50 py-4 active:bg-slate-100">
                 <Text className="text-center text-sm font-bold text-slate-500">Reset</Text>
               </Pressable>
               <Pressable
                 onPress={() => setFilterModalOpen(false)}
                 className="flex-[2] rounded-2xl bg-brand py-4 shadow-sm shadow-brand/20 active:opacity-90">
-                <Text className="text-center text-sm font-bold text-white">Apply Filters</Text>
+                <Text className="text-center text-sm font-bold text-white">Done</Text>
               </Pressable>
             </View>
           </Pressable>
